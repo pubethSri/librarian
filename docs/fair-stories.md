@@ -12,6 +12,8 @@ Three stories came out of it:
 
 Dropped on the way: the **treasure-hunt card** (too much for a first, social fair day), the **fair-moments** story (only one photo — the poster, posted solo), the **stamp-rally** post (told in person) and a separate **goods** story for the acrylic block / rally bookmark (not made this time).
 
+Later stories built with the same tools live here too: the **Frieren exhibition** collage (7 Dec 2026, session the same day) → [section 4](#4-frieren-exhibition-7-dec-2026).
+
 ## Where things live
 
 Everything is **untracked** (`temp/` is outside git): photos are personal and large, the scripts are one-off tools.
@@ -19,7 +21,7 @@ Everything is **untracked** (`temp/` is outside git): photos are personal and la
 - **`temp/fair-stories/`** — the photos and results. `README.md` there is the photographer's guide (folders, file names, shooting tips).
   - `covers/` (one per fair book + `_names.txt`, `_tiers.txt`, `_spare/`), `hunt/`, `Kaguya/`, `cover_check/` (lighting tests), `goods/`, `moments/`
   - `out/` — finished stories · `_work/` — crops, graded copies, contact sheets, render pages
-- **`temp/story-tools/`** — the scripts (Node + ffmpeg + headless Edge; Python with Pillow only, no numpy):
+- **`temp/story-tools/`** — the scripts (Node + ffmpeg + headless Edge; Python with Pillow — `frieren-pieces.py` also uses numpy):
 
 | Script                                      | Does                                                                                               |
 | ------------------------------------------- | -------------------------------------------------------------------------------------------------- |
@@ -28,8 +30,12 @@ Everything is **untracked** (`temp/` is outside git): photos are personal and la
 | `kaguya.mjs` + `cutout.py`                  | Goods showcase: crops, grade, block / overlap layouts; cut a die-cut sticker out of its background |
 | `hunt-grade.mjs` + `pop.py`                 | Color hunt: square crops in four grades                                                            |
 | `story.mjs`, `designs.mjs`, `receipts*.mjs` | Earlier mock-up tools (Oct 29); `haul.mjs` replaced `story.mjs haul`                               |
+| `grid-prev.py`, `zoom.py`                   | Gridded previews of a folder; a zoomed, gridded view of part of a photo (for reading outlines)     |
+| `frieren-pieces.py`                         | Frieren story: cut, snap and grade every piece (photos, comic frames, bubbles, merch) — numpy      |
+| `frieren.mjs`                               | Frieren story: overlap layouts, magic-circle page (day / night), title stickers                    |
+| `magic-circles.mjs`                         | Six original magic-circle designs → SVG + big transparent PNGs; also imported by `frieren.mjs`     |
 
-Tools needed: **ffmpeg 9** (reads iPhone / iPad **HEIC** natively), **Microsoft Edge** (headless screenshots), Node 24, Python 3 + Pillow, Docker (for the database copy).
+Tools needed: **ffmpeg 9** (reads iPhone / iPad **HEIC** natively), **Microsoft Edge** (headless screenshots), Node 24, Python 3 + Pillow (+ numpy for the Frieren cuts), Docker (for the database copy).
 
 ## Shared photo treatment
 
@@ -159,12 +165,52 @@ A friend built a **color-hunt card site** (it fills a 3×3 card and exports the 
 3. `node hunt-grade.mjs <hunt dir> <work dir> <out dir> [one crop]` → every photo in all four grades under `out/hunt/<grade>/` (~1 min for 20).
 4. Pick nine + the grade from comparison sheets, copy them as `final/1–9.jpg` in slot order, sample the dot colour from the green ones.
 
+## 4. Frieren exhibition (7 Dec 2026)
+
+One visit to **FRIEREN : BEYOND JOURNEY’S END EXHIBITION** (JAM SPACE, MBK Center Fl. 4, 31 Oct 2026 – 3 Jan 2027) → one collage story in the Kaguya family (photos only, overlap layout), but mixing **exhibit photos, comic wall panels and merch**. Photos (26, phone squares of 2992 / 6112 px) in **`temp/frieren/`**, scratch in `_work/`, results in `out/`.
+
+| Final file (`temp/frieren/out/`) | What                                                 |
+| -------------------------------- | ---------------------------------------------------- |
+| `frieren-4b-washi-day.png`       | **Picked:** cream page + washi-tape title            |
+| `frieren-4-swap-day.png`         | Same, no title                                       |
+| `frieren-4-swap-night.png`       | Navy page, no title                                  |
+| `../magic-circles/`              | The six magic circles: SVG + 4000 px transparent PNG |
+
+### Design choices
+
+- **The comic panels** (exhibition wall pieces: a framed anime still with the character popping out of the frame, a speech bubble beside it) are cut out as **die-cut stickers**. Tried **with their bubbles** vs **frames only** → **frames only**, plus the one bubble you liked: **"Maybe I’ll stay for around 10 years"** (`Comic_like_3`), its tail pointing at its frame. Bubbles running out of the photo (Aura, the Stark "How strange") were never usable.
+- **Three piece looks:** exhibit photos = a print with a 12 px white border; cut-outs = sticker with a **round white outline** + soft shadow; merch = its real shape with a soft shadow, no outline.
+- **Layout picked: draft 4 "swap"** — the figure diorama (Himmel kneeling to Frieren, `Hero.jpg`) big on top, the key-visual wall (`Hero_2.jpg`) lower right, the bubble + its frame top right, the other frames around; the **notebook** replaced the mimic chest. Earlier drafts kept in `out/`: 1 bubbles, 2 frames, 3 visit + merch, 5 other photos (giant balloon Frieren, three-friends standee), 6 key visual in the centre.
+- **Page: a solid colour with magic circles** instead of the Kaguya diamond tiles (your idea). **Day = cream `#f4f1ea`, gold circles `#b08848` (picked)**; night = navy `#1d2a44`, gold `#c9a45c`. 14 circles: big ones faint and hanging off the edges, small ones stronger in the gaps; line width scales with √(1000 / size) so small circles keep their lines.
+- **Magic circles: six original designs** (octagram, pentacle, hexagram, heptagram, squares, trine) built from rings, regular polygons, star polygons, orbs, tick rings and a ring of made-up glyphs. Your reference was a watermarked stock image — used for the style only, nothing copied.
+- **Title = washi tape** (from the haul round's sticker mock-ups, `designs.mjs` S4): **"FRIEREN : Beyond Journey’s End" / "EXHIBITION · 7 DEC 2026"**, mint striped tape across the top edge of the diorama photo. The event's name as you gave it: **FRIEREN : BEYOND JOURNEY’S END EXHIBITION**. Google Sans, not the poster's logo type; **no venue**, like the haul's no-fair-name rule. Also made: a **ticket stub** (ADMIT ONE / FRIEREN : / Beyond Journey’s End / EXHIBITION, navy stub DEC 07 2026) + round badge, and the **round badge** alone (name around the ring, VISITED + date inside) — `out/frieren-4a-ticket-day.png`, `-4c-badge-day.png`. The haul's **ink stamp vanished on the dark photo** (ink = multiply, shows only on light paper) → a paper badge instead.
+- **Dark merch night shots** (postcard, notebook, board) brought up to a clean white from **their own paper** (98th-percentile brightness inside the object → ~246; gain ≈ 1.3–1.4, which also removes the grey-blue cast), then the shared grade.
+- **Left out:** the Apothecary Diaries keychains (not Frieren), the blanket, the staffs display, Flamme, the party standees, the mimic-chest photo — all cut and graded, ready to swap in.
+
+### Cutting the comic panels (what worked)
+
+1. **Hand outline** — polygon points read off `zoom.py` views (points in the view's pixels, 1000 px long side). Fine for straight frames; **angular on curves** (hair, horns, bubbles) — every curve below got replaced.
+2. **Speech bubble** — white inside + a dark outline band of constant width: find the bright inside (holes from the text filled, biggest blob), **grow it by the band** (46 px at 6112 px), smooth → a clean curve with the full dark outline.
+3. **Snap pop-outs to their real edge** — from a loose version of the outline, **flood the wall in** through wall-like pixels; whatever stops it is the piece. Light walls (bottle, Stark, still fighting, mimic): wall = brighter than 78 → the printed black outline stops it. **Dark red walls** (Fern, Aura): wall = R − G > 30–35 and R − max(G, B) > 18 → hair, horns, black outlines and frame are neutral or bluish (Fern's brown bag, R − G ≈ 26, stays). The flood may go at most 110 px inside the drawn line; mortar specks go (open + biggest blob).
+4. **Frames stay straight** — each frame is its own four-corner shape (corners checked on corner zooms); only the parts near where the drawn outline pops out keep the snapped edge. Without that, the frame's shadow on the wall comes along as jagged tabs.
+5. **Round white outline** in the page: an SVG filter (blur the alpha, threshold just above zero, white under the piece). Four offset CSS drop-shadows made a slightly boxy outline on curves.
+
+### Workflow
+
+1. Photos into `temp/frieren/` (any names). `python -I grid-prev.py <dir> <dir>/_work/prev` for gridded previews; `python -I zoom.py <photo> <out> x0 y0 x1 y1 [step] [px]` for close views (grid labelled in full-photo percent).
+2. Pieces in **`frieren-pieces.py` → `PIECES`**: `photo` (box in %), `cut` (polys; `frame`, `snap`, `snap_opts`, `open`; `white=True` for merch corners), `bubble` (rough outline + `band`). Run `python frieren-pieces.py <dir> <dir>/_work [keys…]` — **not `-I`** (numpy lives in the user site-packages). Check cut-outs on a red background.
+3. Layouts in **`frieren.mjs` → `LAYOUTS`** (`[piece, centre x, centre y, width, tilt]`, later on top; `@washi` / `@ticket` / `@badge` / `@stamp` = title stickers), `CIRCLES`, `THEMES`. Run `node frieren.mjs <dir>/_work <dir>/out <layout|all> <day|night>` → `frieren-<layout>-<theme>.png` with grain.
+4. Circles alone: `node magic-circles.mjs <outDir> [px] [colour]`.
+
 ## Gotchas met on the way
 
 - **HEIC from Apple devices is a tile grid** (e.g. 48 tiles of 512 px); ffmpeg stitches it with its own filtergraph, so decode to PNG first, then crop / grade.
 - **Headless Edge `--screenshot`**: the launcher can exit before the file is written — wait for the file; it can also still hold its profile folder — use a fresh folder per render and ignore a failed cleanup.
 - **Edge detection needs a decent rough box**: if a rough edge is off by ~5 % the strongest step can be the book stack or a line in the artwork; the aspect-ratio check catches it.
 - **Thai text in Windows consoles** breaks Python's `print` (cp1252) — read such output from a file instead.
+- **`python -I` hides the user site-packages** (numpy) — fine for the Pillow-only scripts that read photos; run `frieren-pieces.py` without it.
+- **An ink stamp (`mix-blend-mode: multiply`) disappears on a dark photo** — put it on paper (a badge) or on the page.
+- **Transparent PNGs from headless Edge**: `--default-background-color=00000000` and a transparent page.
 
 ## Next time
 
