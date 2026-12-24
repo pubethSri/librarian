@@ -25,3 +25,5 @@ vite.config.ts.timestamp-*
 # Project context & data (local only)
 .agent/
 AirtableExport/
+/temp/
+/.claude/
